@@ -56,7 +56,8 @@ and `--language` overrides both.
 - Bold for key terms: **concept**
 - Highlight for calculation formulas: `==...==`, per **Highlight** under
   **Note level**. Bold and highlight never stand in for each other
-- Bullet points for lists
+- Prose for explanations, bullet points for lists, per **Prose and bullets**
+  under **Note level**
 - LaTeX for maths, preserved verbatim: `$A \cap B$`, `$\bigcup_{i=1}^{n} A_i$`
 - Fenced code blocks for code
 - No inline HTML
@@ -72,26 +73,52 @@ A note is a reference surface used **while doing exercises**, and it is
 searched in Obsidian. It is not a textbook. Short and scannable beats
 complete.
 
-**Keep, compressed:**
+**Keep:**
 - Definitions
 - Formulas, in LaTeX, verbatim
 - Conditions of use (`kræver a ≠ 1`, `kræver P(B) > 0`)
+- Short explanations of what a formula or concept means and when it applies
 - Traps and warnings
 - Exam advice
-- Named book examples, reduced to bare computations — setup, numbers, answer,
-  no narration
+- Named book examples, as computations — setup, steps, answer
 
 **Delete outright:**
-- Motivation and narrative prose
 - Historical background
 - Lecturer asides and course logistics
 - Proof prose and proof sketches
 - Any restatement of something already stated elsewhere in the same file
-- Filler and transitional sentences
+- Padding: sentences that add nothing the surrounding text does not already
+  say
 
-**A one or two sentence "why/when"** is allowed where a formula needs a
-hook. Not on every line. If it does not change how the formula is used, cut
-it.
+**Prose and bullets.** Choose the form by the shape of the content:
+- **Prose** (full sentences, short paragraphs of one to three sentences) for
+  explanations: what a definition means, how a model is set up, why a
+  condition is needed, how one idea leads to the next. A short connecting
+  sentence ("Så bliver estimaterne") is fine when it carries the reader to
+  the next formula.
+- **Bullets** for content that is a list: parallel cases (known vs. unknown
+  $\sigma^2$), a model's parameters, properties of a result, interpretations
+  of a range ($r^2$ near 1 / near 0), the parts of a theorem.
+- **Numbered list** for a procedure whose steps happen in order.
+- **Table** for a grid of cases × variants.
+- **Display formula** (`$$...$$`) on its own line for a central formula,
+  introduced by the sentence before it. Small formulas stay inline.
+- **Worked example:** a bold label (`**Eksempel (energiforbrug).**`), one
+  setup sentence with the given numbers, then one bullet per computation
+  step, ending with the answer.
+
+Example:
+
+```
+### Formler for $\mu$
+Hvilken teststørrelse vi bruger, afhænger af, om variansen er kendt:
+- **Kendt $\sigma^2$**: $W=\dfrac{\sqrt n(\bar X-\mu_0)}{\sigma}$, som er $N(0,1)$-fordelt under $H_0$.
+- **Ukendt $\sigma^2$**: $W=\dfrac{\sqrt n(\bar X-\mu_0)}{S}$, som under $H_0$ følger en T(n-1)-fordeling.
+
+**Eksempel.** Vi tester $H_0:\mu\le 8{,}24$ mod $H_1:\mu>8{,}24$ med $n=100$, $\bar x=8{,}29$ og $s=0{,}2$.
+- Teststørrelse: $w=2{,}5$.
+- Kritisk værdi: $t_{0{,}05,99}=1{,}66$. Da $w>1{,}66$, forkaster vi $H_0$.
+```
 
 **Highlight** (`==...==`) marks the formulas used to calculate — a PMF,
 Bayes' rule, the law of total probability, $P(X \in B)=\sum p_X(x)$. Nothing
@@ -124,6 +151,7 @@ removed.
 - **Density**: essential information, no bloat
 - **Hierarchical Organization**: big idea → supporting details → examples
 - **Retrievability**: findable and scannable
+- **Readability**: explanations read as sentences, not fragments
 
 ## For Each Skill
 
